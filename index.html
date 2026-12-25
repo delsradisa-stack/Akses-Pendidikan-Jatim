@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Peta Kelompok Akses Pendidikan Jawa Timur</title>
+<meta name="claude:search" content="Dashboard interaktif pengelompokan K-Means akses pendidikan 38 kabupaten/kota di Jawa Timur. Pengguna menyaring kelompok, memilih daerah, dan membandingkan indikator serta keberadaan Sekolah Rakyat.">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14302f;--mut:#566b69;--line:#d5dfdd;--c0:#c2452d;--c1:#b7860b;--c2:#16756c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c1c;--card:#172928;--ink:#e6f0ee;--mut:#9fb5b2;--line:#2c4341;--c0:#f07a62;--c1:#e5b640;--c2:#4cc3b5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c1c;--card:#172928;--ink:#e6f0ee;--mut:#9fb5b2;--line:#2c4341;--c0:#f07a62;--c1:#e5b640;--c2:#4cc3b5;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:20px;max-width:1000px;margin:auto}
+h1{font:600 1.7rem/1.2 Georgia,serif;margin:0 0 4px}h2{font-size:1.05rem;margin:24px 0 8px}p{margin:0;color:var(--mut)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.g{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:700px){.g{grid-template-columns:1fr}}
+.b{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}svg{width:100%;height:auto;display:block}text{fill:var(--mut);font-size:12px}circle{cursor:pointer}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0}dd{margin:0;text-align:right;font-weight:600}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{cursor:pointer}tbody tr{cursor:pointer}
+</style></head><body>
+<h1>Akses pendidikan di Jawa Timur</h1><p>38 kabupaten/kota dikelompokkan dengan K-Means dari tujuh indikator pendidikan dan kesejahteraan.</p>
+<div class="f" id="f"></div><p id="s"></p>
+<h2>Lama sekolah dan kemiskinan</h2>
+<div class="g"><div class="b"><svg id="v" viewBox="0 0 600 380" role="img" aria-label="Diagram sebar rata-rata lama sekolah terhadap penduduk miskin"></svg></div>
+<div class="b"><select id="sel" aria-label="Pilih daerah"></select><dl id="d"></dl></div></div>
+<h2>Semua daerah</h2><p>Ketuk judul kolom untuk mengurutkan.</p><div class="b w"><table><thead id="h"></thead><tbody id="t"></tbody></table></div>
+<p style="margin-top:16px">Catatan: silhouette 0,319, sehingga batas antarkelompok tidak terlalu tegas. Perbedaan keberadaan Sekolah Rakyat antarkelompok belum signifikan (p = 0,105). Sumber data: BPS dan Dinsos, sesuai berkas penelitian.</p>
+<script>
+const D=[["Kab. Banyuwangi", 1, true, 99.8, 97.67, 84.76, 8.28, 13.14, 6.54, 13320], ["Kab. Blitar", 1, false, 99.3, 99.82, 86.96, 8.56, 12.67, 8.16, 12020], ["Kab. Bojonegoro", 1, true, 98.52, 99.97, 85.21, 8.36, 13.18, 11.69, 11204], ["Kab. Bondowoso", 1, false, 99.78, 97.76, 77.23, 7.01, 13.33, 12.6, 11689], ["Kab. Jombang", 1, true, 99.88, 96.27, 87.95, 9.23, 13.61, 8.6, 12454], ["Kab. Kediri", 1, true, 99.77, 99.17, 86.65, 8.75, 13.63, 9.95, 12388], ["Kab. Lamongan", 1, true, 99.99, 98.95, 81.12, 9.19, 14.03, 12.16, 12419], ["Kab. Madiun", 1, true, 99.4, 99.98, 88.2, 8.63, 13.27, 10.63, 12668], ["Kab. Magetan", 1, false, 99.98, 98.1, 87.01, 9.14, 14.08, 9.32, 12915], ["Kab. Malang", 1, true, 99.69, 97.26, 80.86, 8.56, 13.49, 8.98, 11190], ["Kab. Mojokerto", 1, true, 98.74, 99.45, 88.76, 9.15, 12.99, 9.37, 13903], ["Kab. Nganjuk", 1, true, 98.53, 96.3, 86.01, 8.46, 13.18, 10.17, 13376], ["Kab. Ngawi", 1, true, 98.94, 98.85, 84.53, 8.26, 12.89, 13.81, 12414], ["Kab. Pacitan", 1, true, 99.17, 99.36, 84.09, 8.26, 12.69, 13.08, 10099], ["Kab. Pamekasan", 1, true, 99.99, 99.73, 77.51, 8.22, 13.69, 13.41, 9811], ["Kab. Ponorogo", 1, true, 99.88, 99.79, 85.95, 8.35, 13.78, 9.11, 11065], ["Kab. Trenggalek", 1, true, 99.71, 97.74, 89.33, 8.47, 12.63, 10.5, 10872], ["Kab. Tuban", 1, true, 99.73, 97.68, 85.67, 8.02, 12.54, 14.36, 11579], ["Kab. Tulungagung", 1, false, 99.01, 99.95, 85.2, 8.98, 13.36, 6.28, 11966], ["Kota Probolinggo", 1, true, 99.36, 97.37, 83.87, 9.73, 13.98, 6.18, 13405], ["Kab. Bangkalan", 0, false, 99.09, 95.2, 65.47, 7.12, 11.98, 18.66, 9841], ["Kab. Jember", 0, true, 98.58, 92.82, 71.94, 7.29, 13.5, 9.01, 10700], ["Kab. Lumajang", 0, false, 99.99, 94.23, 70.18, 7.68, 12.41, 8.65, 10124], ["Kab. Pasuruan", 0, true, 99.99, 90.58, 71.05, 7.86, 12.78, 8.63, 11617], ["Kab. Probolinggo", 0, false, 98.55, 98.4, 69.41, 7.33, 12.64, 16.45, 12258], ["Kab. Sampang", 0, true, 99.24, 92.08, 56.8, 6.24, 12.55, 20.83, 9782], ["Kab. Situbondo", 0, false, 99.74, 95.83, 73.93, 7.61, 13.2, 11.51, 11216], ["Kab. Sumenep", 0, false, 99.98, 95.85, 74.99, 7.47, 13.59, 17.78, 10156], ["Kab. Gresik", 2, true, 99.43, 98.66, 89.92, 10.35, 13.98, 10.32, 14356], ["Kab. Sidoarjo", 2, false, 99.62, 97.68, 85, 11.09, 15.22, 4.53, 15710], ["Kota Batu", 2, true, 99.07, 99.11, 85.64, 10.18, 14.58, 3.06, 14253], ["Kota Blitar", 2, true, 99.62, 99.8, 93.92, 10.76, 14.81, 6.75, 14933], ["Kota Kediri", 2, true, 99.11, 99.96, 88.04, 11.1, 15.71, 6.51, 13670], ["Kota Madiun", 2, false, 99.58, 99.49, 94.55, 11.66, 14.54, 4.38, 17518], ["Kota Malang", 2, true, 97.6, 99.05, 87.49, 11.51, 15.79, 3.91, 17791], ["Kota Mojokerto", 2, false, 99.95, 99.78, 92.58, 11.38, 14.13, 5.57, 14842], ["Kota Pasuruan", 2, true, 98.13, 97.96, 87.32, 10.17, 13.67, 6.32, 14664], ["Kota Surabaya", 2, true, 98.07, 96.68, 84.95, 11.46, 14.87, 3.96, 19666]],N=['Akses rendah','Akses menengah','Akses tinggi'],L=['APS 7–12 (%)','APS 13–15 (%)','APS 16–18 (%)','Rata-rata lama sekolah (th)','Harapan lama sekolah (th)','Penduduk miskin (%)','Pengeluaran (ribu Rp/th)'];
+let c=-1,sr=false,cur=D[0],k=0,a=1;const $=x=>document.getElementById(x),F=x=>x.toLocaleString('id-ID'),dot=r=>`<i style="background:var(--c${r[1]})"></i>`;
+const X=v=>45+(v-6)/6*540,Y=v=>340-v/22*325;
+function draw(){
+const V=D.filter(r=>(c<0||r[1]==c)&&(!sr||!r[2]));
+$('f').innerHTML=['Semua',...N].map((n,i)=>`<button data-c="${i-1}" aria-pressed="${c==i-1}">${i?`<i style="background:var(--c${i-1})"></i>`:''}${n}</button>`).join('')+`<button data-sr aria-pressed="${sr}">Belum ada Sekolah Rakyat</button>`;
+$('s').textContent=V.length+' daerah ditampilkan, '+V.filter(r=>r[2]).length+' memiliki Sekolah Rakyat.';
+let g='';for(let y=0;y<=20;y+=5)g+=`<line x1="45" x2="585" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="18" y="${Y(y)+4}">${y}</text>`;
+for(let x=6;x<=12;x++)g+=`<text x="${X(x)-4}" y="360">${x}</text>`;
+g+='<text x="220" y="377">Rata-rata lama sekolah (tahun)</text><text x="50" y="12">Penduduk miskin (%)</text>';
+g+=V.map(r=>`<circle data-n="${r[0]}" cx="${X(r[6])}" cy="${Y(r[8])}" r="${r==cur?10:6}" fill="${r[2]?`var(--c${r[1]})`:'var(--card)'}" stroke="${r==cur?'var(--ink)':`var(--c${r[1]})`}" stroke-width="2.5"><title>${r[0]}</title></circle>`).join('');
+$('v').innerHTML=g;
+$('sel').innerHTML=D.map(r=>r[0]).sort().map(n=>`<option ${n==cur[0]?'selected':''}>${n}</option>`).join('');
+$('d').innerHTML=`<dt>${dot(cur)}${N[cur[1]]}</dt><dd></dd><dt>Sekolah Rakyat</dt><dd>${cur[2]?'Ada':'Belum ada'}</dd>`+L.map((l,i)=>`<dt>${l}</dt><dd>${F(cur[i+3])}</dd>`).join('');
+$('h').innerHTML='<tr>'+['Daerah',...L].map((l,i)=>`<th data-k="${i}">${l}</th>`).join('')+'</tr>';
+const q=k?k+2:0;$('t').innerHTML=[...V].sort((x,y)=>a*(q?x[q]-y[q]:x[0].localeCompare(y[0]))).map(r=>`<tr data-n="${r[0]}"><td>${dot(r)}${r[0]}</td>${r.slice(3).map(v=>`<td>${F(v)}</td>`).join('')}</tr>`).join('');}
+document.onclick=e=>{const t=e.target.closest('[data-c],[data-sr],[data-n],[data-k]');if(!t)return;const s=t.dataset;
+if(s.c!=null)c=+s.c;else if(s.sr!=null)sr=!sr;else if(s.n)cur=D.find(r=>r[0]==s.n);else{a=k==+s.k?-a:1;k=+s.k}draw()};
+$('sel').onchange=e=>{cur=D.find(r=>r[0]==e.target.value);draw()};draw();
+</script><p style="margin-top:8px">Titik terisi: ada Sekolah Rakyat. Titik kosong: belum ada.</p></body></html>
